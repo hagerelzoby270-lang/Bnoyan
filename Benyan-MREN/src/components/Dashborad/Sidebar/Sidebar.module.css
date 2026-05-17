@@ -19,3 +19,11 @@
 .linkTitle {
   font-size: 1.2rem;
 }
+.badge {
+  background: orange;
+  color: white;
+  font-size: 12px;
+  padding: 2px 8px;
+  border-radius: 10px;
+  margin-left: auto;
+}

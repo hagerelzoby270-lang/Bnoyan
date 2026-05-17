@@ -1,8 +1,27 @@
 
 
+import { useState } from "react";
 
+function  FormDashboard ({ setIsDraft }){
+  
+ const [formData, setFormData] = useState({
+  email: "",
+  password: "",
+});
+const handleChange = (e) => {
 
-function  FormDashboard (){
+  const updatedData = {
+    ...formData,
+    [e.target.name]: e.target.value,
+  };
+
+  setFormData(updatedData);
+
+  const hasData = Object.values(updatedData)
+    .some(value => value.trim() !== "");
+
+  setIsDraft(hasData);
+};
 
 return (
 
@@ -13,12 +32,26 @@ return (
 <form>
   <div className="form-group">
     <label for="exampleInputEmail1">Email address</label>
-    <input type="email" className="form-control" id="exampleInputEmail1" aria-describedby="emailHelp" placeholder="Enter email" />
+   <input
+  type="email"
+  className="form-control"
+  name="email"
+  value={formData.email}
+  onChange={handleChange}
+  placeholder="Enter email"
+/>
     <small id="emailHelp" className="form-text text-muted">We'll never share your email with anyone else.</small>
   </div>
   <div className="form-group">
     <label for="exampleInputPassword1">Password</label>
-    <input type="password" className="form-control" id="exampleInputPassword1" placeholder="Password"/>
+  <input
+  type="password"
+  className="form-control"
+  name="password"
+  value={formData.password}
+  onChange={handleChange}
+  placeholder="Password"
+/>
   </div>
   <div className="form-group form-check">
     <input type="checkbox" className="form-check-input" id="exampleCheck1"/>

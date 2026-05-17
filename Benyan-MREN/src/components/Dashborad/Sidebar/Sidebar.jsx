@@ -1,6 +1,6 @@
 import { NavLink } from "react-router-dom";
 import styles from "./Sidebar.module.css";
-function Sidebar() {
+function Sidebar({ isDraft }) {
   const links = [
     { icon: "fa-chart-line", title: "Status", path: "/" },
     { icon: "fa-users", title: "Users Management", path: "/users" },
@@ -25,7 +25,19 @@ function Sidebar() {
             className={`${styles.navItem} py-4 px-3 d-flex align-items-center gap-3`}
           >
             <i className={`fa-solid ${item.icon} ${styles.icon}`}></i>
-            <span className={styles.linkTitle}>{item.title}</span>
+           <div className="d-flex align-items-center gap-2">
+
+  <span className={styles.linkTitle}>
+    {item.title}
+  </span>
+
+  {item.title === "Users Management" && isDraft && (
+    <span className="badge bg-danger">
+      Draft
+    </span>
+  )}
+
+</div>
           </NavLink>
         ))}
       </nav>

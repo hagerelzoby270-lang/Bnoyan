@@ -10,14 +10,13 @@ import FormDashboard from "../../components/ui/FormDashboard/FormDashboard";
 import { Outlet } from "react-router-dom";
 import { useState } from "react";
 function Dashboard() {
-
- 
+const [isDraft, setIsDraft] = useState(false);
 
   return (
     <>
       <Navbar adminName="mohamed" />
       <div className="d-flex">
-      <Sidebar status={status} />
+        <Sidebar isDraft={isDraft} />
      
         <main className="flex-grow-1">
           <Routes>
@@ -28,14 +27,20 @@ function Dashboard() {
             
 <Route index element={<TableDashboard action="add user" title ="Users"/>}/>
             {/* second childern  */}
-<Route path="add" element={<FormDashboard/>}/>
-
+<Route
+                path="add"
+                element={
+                  <FormDashboard
+                    setIsDraft={setIsDraft}
+                  />
+                }
+              />
             </Route>
             <Route path="/projects" element={<Projects />} >
               {/* frist childen */}
             <Route index element={<TableDashboard action="add project" title="Projects"/>}/>
                           {/* second childern  */}
-            <Route path="add" element={<FormDashboard   element={<FormDashboard />} />}/>
+            <Route path="add" element={<FormDashboard  />}/>
 
               </Route>
           </Routes>
